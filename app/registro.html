@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="es-CO">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="shortcut icon" href="../assets/img/logo.png" type="image/x-icon">
+
+    <meta name="author" content="Kevin Osorio">
+    <meta name="description" content="Taller 3 de maquetación web - Selección de Colombia">
+    <meta name="keywords" content="TALLER, taller, Taller, Colombia, Bootstrap">
+
+    <meta name="theme-color" content="#003893">
+    <meta name="MobileOptimized" content="width">
+    <meta name="HandheldFriendly" content="true">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>Registro - Selección Colombia</title>
+    <link rel="stylesheet" href="../assets/css/bootstrap.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+
+    <style>
+        /* Encabezado con degradado inspirado en la bandera de Colombia */
+        .registro-header {
+            background: linear-gradient(135deg, #FCD116 0%, #003893 55%, #CE1126 100%);
+        }
+
+        /* Tarjetas de rol seleccionables */
+        .rol-card {
+            cursor: pointer;
+            transition: 0.25s ease;
+            border: 2px solid #dee2e6 !important;
+        }
+
+        .rol-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 .5rem 1rem rgba(0, 0, 0, .1);
+        }
+
+        .rol-check:checked+.rol-card {
+            border-color: #003893 !important;
+            background-color: rgba(0, 56, 147, 0.06);
+        }
+
+        .rol-check:checked+.rol-card .rol-icon {
+            color: #003893 !important;
+        }
+
+        .rol-check {
+            position: absolute;
+            opacity: 0;
+            pointer-events: none;
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <nav
+            class="navbar navbar-expand-md navbar-dark bg-dark border-bottom border-warning border-opacity-25 fixed-top">
+            <div class="container-fluid">
+                <!-- Logo de la Selección -->
+                <div class="navbar-brand fw-bold text-warning d-flex align-items-center" style="cursor: default;">
+                    <i class="bi bi-trophy-fill me-2 text-warning"></i>LA TRICOLOR
+                </div>
+
+                <!-- Botón para móviles -->
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <!-- Opciones del menú basadas en tus archivos -->
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav me-auto">
+                        <!-- Inicio (Index) -->
+                        <li class="nav-item">
+                            <a class="nav-link d-flex align-items-center gap-1" href="../index.html">
+                                <i class="bi bi-house-door text-warning"></i>Inicio
+                            </a>
+                        </li>
+
+                        <!-- Vista de Cliente / Hincha -->
+                        <li class="nav-item">
+                            <a class="nav-link d-flex align-items-center gap-1" href="cliente.html">
+                                <i class="bi bi-person-circle text-warning"></i>Panel Hincha
+                            </a>
+                        </li>
+
+                        <!-- Vista de Administrador -->
+                        <li class="nav-item">
+                            <a class="nav-link d-flex align-items-center gap-1" href="admin.html">
+                                <i class="bi bi-shield-lock text-warning"></i>Panel Admin
+                            </a>
+                        </li>
+
+                        <!-- Menú Desplegable de Soporte/Cuentas -->
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle active d-flex align-items-center gap-1" href="#"
+                                role="button" data-bs-toggle="dropdown">
+                                <i class="bi bi-gear text-warning"></i>Gestionar Cuenta
+                            </a>
+                            <ul class="dropdown-menu dropdown-menu-dark">
+                                <li>
+                                    <a class="dropdown-item d-flex align-items-center gap-2 active"
+                                        href="registro.html">
+                                        <i class="bi bi-person-plus text-warning"></i>Crear Cuenta (Registro)
+                                    </a>
+                                </li>
+                                <li>
+                                    <a class="dropdown-item d-flex align-items-center gap-2" href="recuperar.html">
+                                        <i class="bi bi-key text-warning"></i>Recuperar Contraseña
+                                    </a>
+                                </li>
+                            </ul>
+                        </li>
+                    </ul>
+
+                    <!-- Botón de Login (Acceder) -->
+                    <div class="d-flex">
+                        <a href="login.html"
+                            class="btn d-inline-flex align-items-center gap-2 fw-bold text-white px-4 py-2 rounded-3 shadow-sm"
+                            style="background-color: #003087; border: none;">
+                            <i class="bi bi-box-arrow-in-right"></i> Acceder (Login)
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main style="margin-top: 56px;">
+        <!-- Encabezado de la sección -->
+        <div class="registro-header text-white text-center py-5">
+            <i class="bi bi-person-plus-fill display-5"></i>
+            <h2 class="fw-bold mt-2 mb-1">Únete a la Tricolor</h2>
+            <p class="mb-0 text-uppercase small">Crea tu cuenta en el sistema de la Selección Colombia</p>
+        </div>
+
+        <section class="py-5 bg-light">
+            <div class="container">
+                <div class="row justify-content-center">
+                    <div class="col-lg-8">
+                        <div class="card border-0 shadow-lg rounded-3">
+                            <div class="card-body p-4 p-md-5">
+
+                                <form class="needs-validation" novalidate action="dashboard.html" method="POST">
+
+                                    <!-- Selección de Rol -->
+                                    <h5 class="fw-bold mb-3 text-secondary">1. ¿Cuál es tu rol?</h5>
+                                    <div class="row g-3 mb-4">
+
+                                        <div class="col-6 col-md-3">
+                                            <input type="radio" name="rol" id="rolHincha" value="hincha"
+                                                class="rol-check" checked>
+                                            <label for="rolHincha" class="card rol-card text-center p-3 h-100 mb-0">
+                                                <i class="bi bi-emoji-sunglasses rol-icon fs-2 text-secondary"></i>
+                                                <span class="small fw-semibold mt-2">Hincha</span>
+                                            </label>
+                                        </div>
+
+                                        <div class="col-6 col-md-3">
+                                            <input type="radio" name="rol" id="rolJugador" value="jugador"
+                                                class="rol-check">
+                                            <label for="rolJugador" class="card rol-card text-center p-3 h-100 mb-0">
+                                                <i class="bi bi-dribbble rol-icon fs-2 text-secondary"></i>
+                                                <span class="small fw-semibold mt-2">Jugador</span>
+                                            </label>
+                                        </div>
+
+                                        <div class="col-6 col-md-3">
+                                            <input type="radio" name="rol" id="rolTecnico" value="tecnico"
+                                                class="rol-check">
+                                            <label for="rolTecnico" class="card rol-card text-center p-3 h-100 mb-0">
+                                                <i class="bi bi-clipboard-data rol-icon fs-2 text-secondary"></i>
+                                                <span class="small fw-semibold mt-2">Técnico</span>
+                                            </label>
+                                        </div>
+
+                                        <div class="col-6 col-md-3">
+                                            <input type="radio" name="rol" id="rolAdmin" value="admin"
+                                                class="rol-check">
+                                            <label for="rolAdmin" class="card rol-card text-center p-3 h-100 mb-0">
+                                                <i class="bi bi-shield-lock rol-icon fs-2 text-secondary"></i>
+                                                <span class="small fw-semibold mt-2">Administrador</span>
+                                            </label>
+                                        </div>
+                                    </div>
+
+                                    <hr class="mb-4">
+
+                                    <!-- Datos personales -->
+                                    <h5 class="fw-bold mb-3 text-secondary">2. Tus datos</h5>
+                                    <div class="row g-3 mb-3">
+                                        <div class="col-md-6">
+                                            <label class="form-label fw-semibold">Nombres</label>
+                                            <input type="text" class="form-control" name="nombres"
+                                                placeholder="Ej: Juan Camilo" required>
+                                            <div class="invalid-feedback">Ingresa tu nombre.</div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <label class="form-label fw-semibold">Apellidos</label>
+                                            <input type="text" class="form-control" name="apellidos"
+                                                placeholder="Ej: Rodríguez Gómez" required>
+                                            <div class="invalid-feedback">Ingresa tus apellidos.</div>
+                                        </div>
+                                    </div>
+
+                                    <div class="row g-3 mb-3">
+                                        <div class="col-md-6">
+                                            <label class="form-label fw-semibold">Tipo y número de documento</label>
+                                            <div class="input-group">
+                                                <select class="form-select flex-grow-0" style="max-width: 100px;"
+                                                    name="tipoDocumento">
+                                                    <option value="CC" selected>CC</option>
+                                                    <option value="TI">TI</option>
+                                                    <option value="CE">CE</option>
+                                                    <option value="PA">Pasaporte</option>
+                                                </select>
+                                                <input type="text" class="form-control" name="numeroDocumento"
+                                                    placeholder="1.020.304.050" required>
+                                                <div class="invalid-feedback">Ingresa tu número de documento.</div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <label class="form-label fw-semibold">Ciudad</label>
+                                            <input type="text" class="form-control" name="ciudad"
+                                                placeholder="Ej: Bogotá D.C." required>
+                                            <div class="invalid-feedback">Ingresa tu ciudad.</div>
+                                        </div>
+                                    </div>
+
+                                    <div class="row g-3 mb-3">
+                                        <div class="col-md-6">
+                                            <label class="form-label fw-semibold">Correo electrónico</label>
+                                            <input type="email" class="form-control" name="correo"
+                                                placeholder="correo@ejemplo.com" required>
+                                            <div class="invalid-feedback">Ingresa un correo válido.</div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <label class="form-label fw-semibold">Celular</label>
+                                            <div class="input-group">
+                                                <span class="input-group-text">+57</span>
+                                                <input type="tel" class="form-control" name="celular"
+                                                    placeholder="300 123 4567" pattern="[0-9]{10}" required>
+                                            </div>
+                                            <div class="invalid-feedback">Ingresa un número de 10 dígitos.</div>
+                                        </div>
+                                    </div>
+
+                                    <hr class="mb-4">
+
+                                    <!-- Seguridad de la cuenta -->
+                                    <h5 class="fw-bold mb-3 text-secondary">3. Seguridad de la cuenta</h5>
+                                    <div class="row g-3 mb-3">
+                                        <div class="col-md-6">
+                                            <label class="form-label fw-semibold">Contraseña</label>
+                                            <input type="password" class="form-control" name="password"
+                                                placeholder="Mínimo 8 caracteres" minlength="8" required>
+                                            <div class="invalid-feedback">La contraseña debe tener al menos 8
+                                                caracteres.</div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <label class="form-label fw-semibold">Confirmar contraseña</label>
+                                            <input type="password" class="form-control" name="passwordConfirm"
+                                                placeholder="Repite tu contraseña" minlength="8" required>
+                                            <div class="invalid-feedback">Las contraseñas deben coincidir.</div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Términos -->
+                                    <div class="form-check mb-4">
+                                        <input class="form-check-input" type="checkbox" id="terminos" required>
+                                        <label class="form-check-label small text-muted" for="terminos">
+                                            Acepto los <a href="#" class="text-decoration-none">términos y
+                                                condiciones</a> y el tratamiento de mis datos personales.
+                                        </label>
+                                        <div class="invalid-feedback">Debes aceptar los términos para continuar.</div>
+                                    </div>
+
+                                    <!-- Botón de envío -->
+                                    <div class="d-grid mb-3">
+                                        <button type="submit"
+                                            class="btn btn-lg fw-bold text-uppercase text-white shadow-sm"
+                                            style="background-color:#003893; border-color:#003893;">
+                                            Crear cuenta
+                                        </button>
+                                    </div>
+
+                                    <p class="text-center small text-muted mb-0">
+                                        ¿Ya tienes cuenta? <a href="app/login.html"
+                                            class="text-danger text-decoration-none fw-semibold">Inicia sesión aquí</a>
+                                    </p>
+
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="bg-dark text-white pt-5 pb-4 border-top border-secondary">
+        <div class="container-fluid px-4">
+            <div class="row align-items-center gy-4">
+
+                <!-- Columna 1: Identidad -->
+                <div class="col-md-4 text-center text-md-start">
+                    <h5 class="fw-bold mb-2">
+                        <span style="color: #FCD116;">FCF</span>
+                        <span style="color: #003087;">Tri</span><span style="color: #ff4d4d;">color</span>
+                    </h5>
+                    <p class="small text-white-50 mb-0">Pasión, historia y orgullo en cada compromiso deportivo.</p>
+                </div>
+
+                <!-- Columna 2: Redes Oficiales de la Selección -->
+                <div class="col-md-4 text-center">
+                    <h6 class="fw-bold mb-3 text-white-50 small text-uppercase" style="letter-spacing: 1px;">Sigue a la
+                        Selección</h6>
+                    <div class="d-flex justify-content-center gap-3">
+                        <!-- Facebook -->
+                        <a href="https://www.facebook.com/FCFSeleccionCol" target="_blank"
+                            class="btn btn-outline-light rounded-circle d-flex align-items-center justify-content-center"
+                            style="width: 40px; height: 40px; transition: 0.3s;">
+                            <i class="bi bi-facebook"></i>
+                        </a>
+                        <!-- X / Twitter -->
+                        <a href="https://x.com/FCFSeleccionCol" target="_blank"
+                            class="btn btn-outline-light rounded-circle d-flex align-items-center justify-content-center"
+                            style="width: 40px; height: 40px; transition: 0.3s;">
+                            <i class="bi bi-twitter-x"></i>
+                        </a>
+                        <!-- Instagram -->
+                        <a href="https://www.instagram.com/fcfseleccioncol" target="_blank"
+                            class="btn btn-outline-light rounded-circle d-flex align-items-center justify-content-center"
+                            style="width: 40px; height: 40px; transition: 0.3s;">
+                            <i class="bi bi-instagram"></i>
+                        </a>
+                        <!-- YouTube -->
+                        <a href="https://www.youtube.com/user/FCFSeleccionColombia" target="_blank"
+                            class="btn btn-outline-light rounded-circle d-flex align-items-center justify-content-center"
+                            style="width: 40px; height: 40px; transition: 0.3s;">
+                            <i class="bi bi-youtube"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Columna 3: Información Extra -->
+                <div class="col-md-4 text-center text-md-end">
+                    <p class="small text-white-50 mb-0">Proyecto Escolar con HTML5 & Bootstrap 5.</p>
+                    <p class="small text-white-50">Todos los derechos reservados &copy; 2026</p>
+                </div>
+
+            </div>
+
+            <!-- Línea divisoria interna -->
+            <hr class="my-4 border-secondary opacity-25">
+
+            <!-- Fila de Autoría -->
+            <div class="row">
+                <div class="col-12 text-center">
+                    <p class="mb-0 small text-white-50">
+                        Diseñado con orgullo por <span
+                            class="text-white fw-bold border-bottom border-warning pb-1">Kevin Alejandro Osorio
+                            Parra</span>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="assets/js/bootstrap.bundle.js"></script>
+    <script>
+        // Validación nativa de Bootstrap
+        (function () {
+            'use strict'
+            var forms = document.querySelectorAll('.needs-validation')
+            Array.prototype.slice.call(forms).forEach(function (form) {
+                form.addEventListener('submit', function (event) {
+                    if (!form.checkValidity()) {
+                        event.preventDefault()
+                        event.stopPropagation()
+                    }
+                    form.classList.add('was-validated')
+                }, false)
+            })
+        })()
+    </script>
+</body>
+
+</html>

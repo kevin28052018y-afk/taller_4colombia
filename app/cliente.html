@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="es-CO">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="shortcut icon" href="../assets/img/logo.png" type="image/x-icon">
+
+    <meta name="author" content="Kevin Osorio">
+    <meta name="description" content="Taller 3 de maquetación web - Selección de Colombia">
+    <meta name="keywords" content="TALLER, taller, Taller, Colombia, Bootstrap">
+
+    <meta name="theme-color" content="#003893">
+    <meta name="MobileOptimized" content="width">
+    <meta name="HandheldFriendly" content="true">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>Panel del Hincha - Selección Colombia</title>
+    <link rel="stylesheet" href="../assets/css/bootstrap.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+
+    <style>
+        :root {
+            --col-amarillo: #FCD116;
+            --col-azul: #003893;
+            --col-rojo: #CE1126;
+        }
+
+        body {
+            min-height: 100vh;
+            background-color: #f8f9fa;
+        }
+
+        .bg-tricolor-amarillo {
+            background-color: var(--col-amarillo);
+            color: #000;
+        }
+
+        .bg-tricolor-azul {
+            background-color: var(--col-azul);
+            color: #fff;
+        }
+
+        .bg-tricolor-rojo {
+            background-color: var(--col-rojo);
+            color: #fff;
+        }
+
+        .text-amarillo {
+            color: var(--col-amarillo);
+        }
+
+        .text-azul {
+            color: var(--col-azul);
+        }
+
+        .text-rojo {
+            color: var(--col-rojo);
+        }
+
+        .hero-section {
+            position: relative;
+            background-image: linear-gradient(rgba(0, 56, 147, 0.65), rgba(206, 17, 38, 0.65)), url('../assets/img/hinchada.jfif');
+            background-size: cover;
+            background-position: center;
+            color: #fff;
+            min-height: 420px;
+            display: flex;
+            align-items: center;
+        }
+
+        .hero-overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.25);
+        }
+
+        .hero-section .container {
+            position: relative;
+            z-index: 1;
+        }
+
+        .text-truncate-2 {
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .idolo-card img {
+            height: 260px;
+            object-fit: cover;
+        }
+
+        .bg-bandera {
+            background: linear-gradient(90deg, rgba(252, 209, 22, 0.95) 33%, rgba(0, 56, 147, 0.95) 33%, rgba(0, 56, 147, 0.95) 66%, rgba(206, 17, 38, 0.95) 66%);
+        }
+
+        .bg-bandera-soft {
+            background: linear-gradient(90deg, rgba(252, 209, 22, 0.16) 33%, rgba(0, 56, 147, 0.16) 33%, rgba(0, 56, 147, 0.16) 66%, rgba(206, 17, 38, 0.16) 66%);
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="navbar navbar-expand-md navbar-dark bg-dark border-bottom border-warning border-opacity-25 fixed-top">
+        <div class="container-fluid">
+            <!-- Logo de la Selección -->
+            <div class="navbar-brand fw-bold text-warning d-flex align-items-center" style="cursor: default;">
+                <i class="bi bi-trophy-fill me-2 text-warning"></i>LA TRICOLOR
+            </div>
+
+            <!-- Botón para móviles -->
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <div class="ms-auto">
+                    <a href="../index.html"
+                        class="btn btn-outline-light d-inline-flex align-items-center gap-2 fw-semibold rounded-3 shadow-sm px-4 py-2">
+                        <i class="bi bi-box-arrow-left"></i> Salir
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container my-5" style="margin-top: 90px;">
+        <div class="row gy-4">
+            <div class="col-12">
+                <div class="card border-0 shadow-sm mb-4">
+                    <div class="card-body">
+                        <div class="d-flex align-items-center gap-4">
+                            <img src="../assets/img/lucho.jfif" alt="Foto del usuario"
+                                class="rounded-circle border border-3 border-warning"
+                                style="width: 110px; height: 110px; object-fit: cover;">
+                            <div>
+                                <h3 class="h5 fw-bold mb-1">María Tricolor</h3>
+                                <p class="mb-1 text-secondary">Hincha oficial</p>
+                                <p class="mb-1 small text-muted">email: maria.tricolor@example.com</p>
+                                <p class="mb-0 small text-muted">Ubicación: Barranquilla, Colombia</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="alert alert-warning alert-dismissible fade show border-start border-4 border-warning"
+                    role="alert">
+                    <strong>Atención hincha:</strong> recuerda subir el certificado de vacunación de tu caballo para
+                    mantener tu inscripción activa.
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Cerrar"></button>
+                </div>
+
+                <div class="card border-0 shadow-sm mb-5">
+                    <div class="card-header bg-tricolor-azul text-white fw-bold">
+                        <i class="bi bi-list-task me-2"></i>Mis Inscripciones
+                    </div>
+                    <div class="card-body">
+                        <ul class="nav nav-pills mb-4" id="inscripcionesTab" role="tablist">
+                            <li class="nav-item" role="presentation">
+                                <button class="nav-link active" id="activas-tab" data-bs-toggle="pill"
+                                    data-bs-target="#activas" type="button" role="tab" aria-controls="activas"
+                                    aria-selected="true">Inscripciones Activas</button>
+                            </li>
+                            <li class="nav-item" role="presentation">
+                                <button class="nav-link" id="historial-tab" data-bs-toggle="pill"
+                                    data-bs-target="#historial" type="button" role="tab" aria-controls="historial"
+                                    aria-selected="false">Historial</button>
+                            </li>
+                        </ul>
+
+                        <div class="tab-content" id="inscripcionesTabContent">
+                            <div class="tab-pane fade show active" id="activas" role="tabpanel"
+                                aria-labelledby="activas-tab">
+                                <div class="list-group list-group-flush">
+                                    <div class="list-group-item px-0 py-3">
+                                        <div class="d-flex justify-content-between align-items-start">
+                                            <div>
+                                                <h6 class="fw-bold mb-1">Torneo Nacional 2026</h6>
+                                                <p class="mb-1 small text-secondary">Fecha: 12 de agosto - Hipódromo
+                                                    Nacional</p>
+                                                <span class="badge bg-tricolor-amarillo text-dark">Confirmado</span>
+                                            </div>
+                                            <span class="badge bg-tricolor-azul">Activo</span>
+                                        </div>
+                                    </div>
+                                    <div class="list-group-item px-0 py-3">
+                                        <div class="d-flex justify-content-between align-items-start">
+                                            <div>
+                                                <h6 class="fw-bold mb-1">Carrera Tricolor</h6>
+                                                <p class="mb-1 small text-secondary">Fecha: 23 de septiembre - Hipódromo
+                                                    Barranquilla</p>
+                                                <span class="badge bg-tricolor-rojo">Requiere certificado</span>
+                                            </div>
+                                            <span class="badge bg-secondary">Pendiente</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="tab-pane fade" id="historial" role="tabpanel" aria-labelledby="historial-tab">
+                                <div class="list-group list-group-flush">
+                                    <div class="list-group-item px-0 py-3">
+                                        <div class="d-flex justify-content-between align-items-start">
+                                            <div>
+                                                <h6 class="fw-bold mb-1">Gran Premio 2025</h6>
+                                                <p class="mb-1 small text-secondary">Finalizada el 10 de noviembre</p>
+                                                <span class="badge bg-success">Completada</span>
+                                            </div>
+                                            <span class="text-secondary small">Ganado</span>
+                                        </div>
+                                    </div>
+                                    <div class="list-group-item px-0 py-3">
+                                        <div class="d-flex justify-content-between align-items-start">
+                                            <div>
+                                                <h6 class="fw-bold mb-1">Copa Caribe 2025</h6>
+                                                <p class="mb-1 small text-secondary">Finalizada el 4 de junio</p>
+                                                <span class="badge bg-secondary">Finalizado</span>
+                                            </div>
+                                            <span class="text-secondary small">Participado</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="bg-dark text-white pt-5 pb-4 border-top border-secondary">
+        <div class="container-fluid px-4">
+            <div class="row align-items-center gy-4">
+                <div class="col-md-4 text-center text-md-start">
+                    <h5 class="fw-bold mb-2">
+                        <span style="color: #FCD116;">FCF</span>
+                        <span style="color: #003087;">Tri</span><span style="color: #ff4d4d;">color</span>
+                    </h5>
+                    <p class="small text-white-50 mb-0">Pasión, historia y orgullo en cada compromiso deportivo.</p>
+                </div>
+                <div class="col-md-4 text-center">
+                    <h6 class="fw-bold mb-3 text-white-50 small text-uppercase" style="letter-spacing: 1px;">Sigue a la
+                        Selección</h6>
+                    <div class="d-flex justify-content-center gap-3">
+                        <a href="https://www.facebook.com/FCFSeleccionCol" target="_blank"
+                            class="btn btn-outline-light rounded-circle d-flex align-items-center justify-content-center"
+                            style="width: 40px; height: 40px; transition: 0.3s;">
+                            <i class="bi bi-facebook"></i>
+                        </a>
+                        <a href="https://x.com/FCFSeleccionCol" target="_blank"
+                            class="btn btn-outline-light rounded-circle d-flex align-items-center justify-content-center"
+                            style="width: 40px; height: 40px; transition: 0.3s;">
+                            <i class="bi bi-twitter-x"></i>
+                        </a>
+                        <a href="https://www.instagram.com/fcfseleccioncol" target="_blank"
+                            class="btn btn-outline-light rounded-circle d-flex align-items-center justify-content-center"
+                            style="width: 40px; height: 40px; transition: 0.3s;">
+                            <i class="bi bi-instagram"></i>
+                        </a>
+                        <a href="https://www.youtube.com/user/FCFSeleccionColombia" target="_blank"
+                            class="btn btn-outline-light rounded-circle d-flex align-items-center justify-content-center"
+                            style="width: 40px; height: 40px; transition: 0.3s;">
+                            <i class="bi bi-youtube"></i>
+                        </a>
+                    </div>
+                </div>
+                <div class="col-md-4 text-center text-md-end">
+                    <p class="small text-white-50 mb-0">Proyecto Escolar con HTML5 & Bootstrap 5.</p>
+                    <p class="small text-white-50">Todos los derechos reservados &copy; 2026</p>
+                </div>
+            </div>
+
+            <hr class="my-4 border-secondary opacity-25">
+
+            <div class="row">
+                <div class="col-12 text-center">
+                    <p class="mb-0 small text-white-50">
+                        Diseñado con orgullo por <span
+                            class="text-white fw-bold border-bottom border-warning pb-1">Kevin Alejandro Osorio
+                            Parra</span>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../assets/js/bootstrap.bundle.min.js"></script>
+    <script>
+        const alientoForm = document.getElementById('alientoForm');
+        const mensajesList = document.getElementById('mensajes-list');
+
+        if (alientoForm && mensajesList) {
+            alientoForm.addEventListener('submit', function (event) {
+                event.preventDefault();
+
+                const nombre = document.getElementById('nombre').value.trim() || 'Hincha Tricolor';
+                const mensaje = document.getElementById('mensaje').value.trim();
+
+                if (!mensaje) {
+                    return;
+                }
+
+                const item = document.createElement('li');
+                item.className = 'list-group-item';
+                item.innerHTML = `
+                    <div class="d-flex justify-content-between align-items-start">
+                        <div>
+                            <strong>${nombre}</strong>
+                            <p class="mb-1 small text-secondary">${mensaje}</p>
+                        </div>
+                        <span class="badge bg-tricolor-azul align-self-start">Enviado</span>
+                    </div>
+                `;
+
+                mensajesList.prepend(item);
+                alientoForm.reset();
+            });
+        }
+    </script>
+</body>
+
+</html>

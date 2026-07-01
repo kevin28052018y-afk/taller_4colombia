@@ -1,0 +1,442 @@
+﻿<!DOCTYPE html>
+<html lang="es-CO">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="shortcut icon" href="../assets/img/logo.png" type="image/x-icon">
+
+    <meta name="author" content="Kevin Osorio">
+    <meta name="description" content="Taller 3 de maquetación web - Selección de Colombia">
+    <meta name="keywords" content="TALLER, taller, Taller, Colombia, Bootstrap">
+
+    <meta name="theme-color" content="#003893">
+    <meta name="MobileOptimized" content="width">
+    <meta name="HandheldFriendly" content="true">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>Panel Admin - Selección Colombia</title>
+    <link rel="stylesheet" href="../assets/css/bootstrap.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+
+    <style>
+        :root {
+            --col-amarillo: #FCD116;
+            --col-azul: #003893;
+            --col-rojo: #CE1126;
+        }
+
+        body {
+            min-height: 100vh;
+            background-color: #f8f9fa;
+        }
+
+        .bg-tricolor-amarillo {
+            background-color: var(--col-amarillo);
+            color: #000;
+        }
+
+        .bg-tricolor-azul {
+            background-color: var(--col-azul);
+            color: #fff;
+        }
+
+        .bg-tricolor-rojo {
+            background-color: var(--col-rojo);
+            color: #fff;
+        }
+
+        .text-amarillo {
+            color: var(--col-amarillo);
+        }
+
+        .text-azul {
+            color: var(--col-azul);
+        }
+
+        .text-rojo {
+            color: var(--col-rojo);
+        }
+
+        .admin-sidebar {
+            min-height: calc(100vh - 90px);
+            background-color: #ffffff;
+            border-radius: .75rem;
+        }
+
+        .sidebar-link {
+            color: #000000 !important;
+            background-color: transparent;
+            transition: background-color 0.2s, color 0.2s;
+        }
+
+        .sidebar-link:hover,
+        .sidebar-link.active {
+            background-color: rgba(252, 209, 22, 0.25);
+            color: #000000 !important;
+        }
+
+        .sidebar-heading {
+            letter-spacing: .08em;
+            text-transform: uppercase;
+            color: #adb5bd;
+            font-size: .8rem;
+        }
+
+        .modal-label {
+            font-weight: 600;
+        }
+
+        .hero-section {
+            position: relative;
+            background-image: linear-gradient(rgba(0, 56, 147, 0.65), rgba(206, 17, 38, 0.65)), url('../assets/img/hinchada.jfif');
+            background-size: cover;
+            background-position: center;
+            color: #fff;
+            min-height: 420px;
+            display: flex;
+            align-items: center;
+        }
+
+        .hero-overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.25);
+        }
+
+        .hero-section .container {
+            position: relative;
+            z-index: 1;
+        }
+
+        .text-truncate-2 {
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .idolo-card img {
+            height: 260px;
+            object-fit: cover;
+        }
+
+        .bg-bandera {
+            background: linear-gradient(90deg, rgba(252, 209, 22, 0.95) 33%, rgba(0, 56, 147, 0.95) 33%, rgba(0, 56, 147, 0.95) 66%, rgba(206, 17, 38, 0.95) 66%);
+        }
+
+        .bg-bandera-soft {
+            background: linear-gradient(90deg, rgba(252, 209, 22, 0.16) 33%, rgba(0, 56, 147, 0.16) 33%, rgba(0, 56, 147, 0.16) 66%, rgba(206, 17, 38, 0.16) 66%);
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="navbar navbar-expand-md navbar-dark bg-dark border-bottom border-warning border-opacity-25 fixed-top">
+        <div class="container-fluid">
+            <!-- Logo de la Selección -->
+            <div class="navbar-brand fw-bold text-warning d-flex align-items-center" style="cursor: default;">
+                <i class="bi bi-trophy-fill me-2 text-warning"></i>LA TRICOLOR
+            </div>
+
+            <!-- Botón para móviles -->
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <div class="ms-auto">
+                    <a href="../index.html"
+                        class="btn btn-outline-light d-inline-flex align-items-center gap-2 fw-semibold rounded-3 shadow-sm px-4 py-2">
+                        <i class="bi bi-box-arrow-left"></i> Salir
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container my-5" style="margin-top: 90px;">
+        <div class="row g-4">
+            <aside class="col-lg-3 d-none d-lg-block">
+                <div class="admin-sidebar p-4 shadow-sm">
+                    <h5 class="sidebar-heading mb-3">Administrador</h5>
+                    <div class="list-group list-group-flush">
+                        <a href="#dashboard"
+                            class="list-group-item list-group-item-action sidebar-link active">Dashboard</a>
+                        <a href="#participantes"
+                            class="list-group-item list-group-item-action sidebar-link">Participantes</a>
+                        <a href="#eventos" class="list-group-item list-group-item-action sidebar-link">Eventos</a>
+                        <a href="#reportes" class="list-group-item list-group-item-action sidebar-link">Reportes</a>
+                        <a href="#ajustes" class="list-group-item list-group-item-action sidebar-link">Ajustes</a>
+                    </div>
+                </div>
+            </aside>
+            <section class="col-lg-9">
+                <div id="dashboard" class="row row-cols-1 row-cols-md-2 row-cols-xl-4 g-3 mb-4">
+                    <div class="col">
+                        <div class="card border-0 shadow-sm h-100">
+                            <div class="card-body">
+                                <div class="d-flex justify-content-between align-items-start mb-3">
+                                    <div>
+                                        <h6 class="text-uppercase text-muted small mb-1">Total Inscritos</h6>
+                                        <h3 class="fw-bold mb-0">1.234</h3>
+                                    </div>
+                                    <span class="badge bg-warning text-dark py-2 px-3 align-self-start">+12%</span>
+                                </div>
+                                <p class="small text-secondary mb-0">Usuarios inscritos en los últimos 30 días.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col">
+                        <div class="card border-0 shadow-sm h-100">
+                            <div class="card-body">
+                                <div class="d-flex justify-content-between align-items-start mb-3">
+                                    <div>
+                                        <h6 class="text-uppercase text-muted small mb-1">Ingresos</h6>
+                                        <h3 class="fw-bold mb-0">$28.450</h3>
+                                    </div>
+                                    <span class="badge bg-warning text-dark py-2 px-3 align-self-start">$5.200</span>
+                                </div>
+                                <p class="small text-secondary mb-0">Recaudación estimada del mes.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col">
+                        <div class="card border-0 shadow-sm h-100">
+                            <div class="card-body">
+                                <div class="d-flex justify-content-between align-items-start mb-3">
+                                    <div>
+                                        <h6 class="text-uppercase text-muted small mb-1">Caballos Registrados</h6>
+                                        <h3 class="fw-bold mb-0">487</h3>
+                                    </div>
+                                    <span class="badge bg-warning text-dark py-2 px-3 align-self-start">+8%</span>
+                                </div>
+                                <p class="small text-secondary mb-0">Animales registrados en los diferentes eventos.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col">
+                        <div class="card border-0 shadow-sm h-100">
+                            <div class="card-body">
+                                <div class="d-flex justify-content-between align-items-start mb-3">
+                                    <div>
+                                        <h6 class="text-uppercase text-muted small mb-1">Inscripciones Activas</h6>
+                                        <h3 class="fw-bold mb-0">312</h3>
+                                    </div>
+                                    <span class="badge bg-warning text-dark py-2 px-3 align-self-start">Estable</span>
+                                </div>
+                                <p class="small text-secondary mb-0">Registros actualmente en estado activo.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="participantes" class="card border-0 shadow-sm">
+                    <div
+                        class="card-header bg-tricolor-azul text-white d-flex justify-content-between align-items-center">
+                        <div>
+                            <h5 class="mb-0">Participantes</h5>
+                            <p class="small mb-0 text-white-50">Gestión de inscritos y estados de aprobación.</p>
+                        </div>
+                        <button class="btn btn-warning btn-sm" type="button">Nuevo participante</button>
+                    </div>
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table table-striped table-hover align-middle mb-0">
+                                <thead class="table-dark">
+                                    <tr>
+                                        <th scope="col">ID</th>
+                                        <th scope="col">Nombre</th>
+                                        <th scope="col">Categoría</th>
+                                        <th scope="col">Estado</th>
+                                        <th scope="col">Acciones</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr data-id="1001" data-nombre="María Tricolor" data-categoria="Elite"
+                                        data-estado="Aprobado">
+                                        <td>1001</td>
+                                        <td>María Tricolor</td>
+                                        <td>Elite</td>
+                                        <td><span class="badge bg-success">Aprobado</span></td>
+                                        <td>
+                                            <button type="button" class="btn btn-sm btn-outline-primary btn-editar me-1"
+                                                data-bs-toggle="modal" data-bs-target="#editarModal">
+                                                <i class="bi bi-pencil-fill"></i>
+                                            </button>
+                                            <button type="button" class="btn btn-sm btn-outline-danger">
+                                                <i class="bi bi-trash-fill"></i>
+                                            </button>
+                                        </td>
+                                    </tr>
+                                    <tr data-id="1002" data-nombre="Juan Caballo" data-categoria="Junior"
+                                        data-estado="Pendiente">
+                                        <td>1002</td>
+                                        <td>Juan Caballo</td>
+                                        <td>Junior</td>
+                                        <td><span class="badge bg-warning text-dark">Pendiente</span></td>
+                                        <td>
+                                            <button type="button" class="btn btn-sm btn-outline-primary btn-editar me-1"
+                                                data-bs-toggle="modal" data-bs-target="#editarModal">
+                                                <i class="bi bi-pencil-fill"></i>
+                                            </button>
+                                            <button type="button" class="btn btn-sm btn-outline-danger">
+                                                <i class="bi bi-trash-fill"></i>
+                                            </button>
+                                        </td>
+                                    </tr>
+                                    <tr data-id="1003" data-nombre="Andrea Fuerte" data-categoria="Equipo"
+                                        data-estado="Rechazado">
+                                        <td>1003</td>
+                                        <td>Andrea Fuerte</td>
+                                        <td>Equipo</td>
+                                        <td><span class="badge bg-danger">Rechazado</span></td>
+                                        <td>
+                                            <button type="button" class="btn btn-sm btn-outline-primary btn-editar me-1"
+                                                data-bs-toggle="modal" data-bs-target="#editarModal">
+                                                <i class="bi bi-pencil-fill"></i>
+                                            </button>
+                                            <button type="button" class="btn btn-sm btn-outline-danger">
+                                                <i class="bi bi-trash-fill"></i>
+                                            </button>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <div class="modal fade" id="editarModal" tabindex="-1" aria-labelledby="editarModalLabel" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content">
+                    <div class="modal-header bg-tricolor-azul text-white">
+                        <h5 class="modal-title" id="editarModalLabel">Editar Participante</h5>
+                        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"
+                            aria-label="Cerrar"></button>
+                    </div>
+                    <form id="editarForm">
+                        <div class="modal-body">
+                            <div class="mb-3">
+                                <label for="adminId" class="form-label modal-label">ID</label>
+                                <input type="text" id="adminId" class="form-control" readonly>
+                            </div>
+                            <div class="mb-3">
+                                <label for="adminNombre" class="form-label modal-label">Nombre</label>
+                                <input type="text" id="adminNombre" class="form-control" required>
+                            </div>
+                            <div class="mb-3">
+                                <label for="adminCategoria" class="form-label modal-label">Categoría</label>
+                                <select id="adminCategoria" class="form-select" required>
+                                    <option>Elite</option>
+                                    <option>Junior</option>
+                                    <option>Equipo</option>
+                                </select>
+                            </div>
+                            <div class="mb-3">
+                                <label for="adminEstado" class="form-label modal-label">Estado</label>
+                                <select id="adminEstado" class="form-select" required>
+                                    <option>Aprobado</option>
+                                    <option>Pendiente</option>
+                                    <option>Rechazado</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="modal-footer">
+                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                            <button type="submit" class="btn btn-warning">Guardar Cambios</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="bg-dark text-white pt-5 pb-4 border-top border-secondary">
+        <div class="container-fluid px-4">
+            <div class="row align-items-center gy-4">
+                <div class="col-md-4 text-center text-md-start">
+                    <h5 class="fw-bold mb-2">
+                        <span style="color: #FCD116;">FCF</span>
+                        <span style="color: #003087;">Tri</span><span style="color: #ff4d4d;">color</span>
+                    </h5>
+                    <p class="small text-white-50 mb-0">Pasión, historia y orgullo en cada compromiso deportivo.</p>
+                </div>
+                <div class="col-md-4 text-center">
+                    <h6 class="fw-bold mb-3 text-white-50 small text-uppercase" style="letter-spacing: 1px;">Sigue a la
+                        Selección</h6>
+                    <div class="d-flex justify-content-center gap-3">
+                        <a href="https://www.facebook.com/FCFSeleccionCol" target="_blank"
+                            class="btn btn-outline-light rounded-circle d-flex align-items-center justify-content-center"
+                            style="width: 40px; height: 40px; transition: 0.3s;">
+                            <i class="bi bi-facebook"></i>
+                        </a>
+                        <a href="https://x.com/FCFSeleccionCol" target="_blank"
+                            class="btn btn-outline-light rounded-circle d-flex align-items-center justify-content-center"
+                            style="width: 40px; height: 40px; transition: 0.3s;">
+                            <i class="bi bi-twitter-x"></i>
+                        </a>
+                        <a href="https://www.instagram.com/fcfseleccioncol" target="_blank"
+                            class="btn btn-outline-light rounded-circle d-flex align-items-center justify-content-center"
+                            style="width: 40px; height: 40px; transition: 0.3s;">
+                            <i class="bi bi-instagram"></i>
+                        </a>
+                        <a href="https://www.youtube.com/user/FCFSeleccionColombia" target="_blank"
+                            class="btn btn-outline-light rounded-circle d-flex align-items-center justify-content-center"
+                            style="width: 40px; height: 40px; transition: 0.3s;">
+                            <i class="bi bi-youtube"></i>
+                        </a>
+                    </div>
+                </div>
+                <div class="col-md-4 text-center text-md-end">
+                    <p class="small text-white-50 mb-0">Proyecto Escolar con HTML5 & Bootstrap 5.</p>
+                    <p class="small text-white-50">Todos los derechos reservados &copy; 2026</p>
+                </div>
+            </div>
+
+            <hr class="my-4 border-secondary opacity-25">
+
+            <div class="row">
+                <div class="col-12 text-center">
+                    <p class="mb-0 small text-white-50">
+                        Diseñado con orgullo por <span
+                            class="text-white fw-bold border-bottom border-warning pb-1">Kevin Alejandro Osorio
+                            Parra</span>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../assets/js/bootstrap.bundle.min.js"></script>
+    <script>
+        const editButtons = document.querySelectorAll('.btn-editar');
+        const modalElement = document.getElementById('editarModal');
+        const modal = new bootstrap.Modal(modalElement);
+        const form = document.getElementById('editarForm');
+        const idInput = document.getElementById('adminId');
+        const nombreInput = document.getElementById('adminNombre');
+        const categoriaSelect = document.getElementById('adminCategoria');
+        const estadoSelect = document.getElementById('adminEstado');
+
+        editButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                const row = button.closest('tr');
+                idInput.value = row.dataset.id;
+                nombreInput.value = row.dataset.nombre;
+                categoriaSelect.value = row.dataset.categoria;
+                estadoSelect.value = row.dataset.estado;
+                modal.show();
+            });
+        });
+
+        form.addEventListener('submit', event => {
+            event.preventDefault();
+            modal.hide();
+        });
+    </script>
+</body>
+
+</html>

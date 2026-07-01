@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="es-CO">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="shortcut icon" href="../assets/img/logo.png" type="image/x-icon">
+
+    <meta name="author" content="Kevin Osorio">
+    <meta name="description" content="Taller 3 de maquetación web - Selección de Colombia">
+    <meta name="keywords" content="TALLER, taller, Taller, Colombia, Bootstrap">
+
+    <meta name="theme-color" content="#003893">
+    <meta name="MobileOptimized" content="width">
+    <meta name="HandheldFriendly" content="true">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>Inicio de Sesión - Selección Colombia</title>
+    <link rel="stylesheet" href="../assets/css/bootstrap.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+</head>
+
+<body class="bg-light">
+    <header>
+        <nav
+            class="navbar navbar-expand-md navbar-dark bg-dark border-bottom border-warning border-opacity-25 fixed-top">
+            <div class="container-fluid">
+                <!-- Logo de la Selección -->
+                <div class="navbar-brand fw-bold text-warning d-flex align-items-center" style="cursor: default;">
+                    <i class="bi bi-trophy-fill me-2 text-warning"></i>LA TRICOLOR
+                </div>
+
+                <!-- Botón para móviles -->
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <!-- Opciones del menú basadas en tus archivos -->
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav me-auto">
+                        <!-- Inicio (Index) -->
+                        <li class="nav-item">
+                            <a class="nav-link active d-flex align-items-center gap-1" href="../index.html">
+                                <i class="bi bi-house-door text-warning"></i>Inicio
+                            </a>
+                        </li>
+
+                        <!-- Vista de Cliente / Hincha -->
+                        <li class="nav-item">
+                            <a class="nav-link d-flex align-items-center gap-1" href="cliente.html">
+                                <i class="bi bi-person-circle text-warning"></i>Panel Hincha
+                            </a>
+                        </li>
+
+                        <!-- Vista de Administrador -->
+                        <li class="nav-item">
+                            <a class="nav-link d-flex align-items-center gap-1" href="admin.html">
+                                <i class="bi bi-shield-lock text-warning"></i>Panel Admin
+                            </a>
+                        </li>
+
+                        <!-- Menú Desplegable de Soporte/Cuentas -->
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle d-flex align-items-center gap-1" href="#" role="button"
+                                data-bs-toggle="dropdown">
+                                <i class="bi bi-gear text-warning"></i>Gestionar Cuenta
+                            </a>
+                            <ul class="dropdown-menu dropdown-menu-dark">
+                                <li>
+                                    <a class="dropdown-item d-flex align-items-center gap-2" href="registro.html">
+                                        <i class="bi bi-person-plus text-warning"></i>Crear Cuenta (Registro)
+                                    </a>
+                                </li>
+                                <li>
+                                    <a class="dropdown-item d-flex align-items-center gap-2" href="recuperar.html">
+                                        <i class="bi bi-key text-warning"></i>Recuperar Contraseña
+                                    </a>
+                                </li>
+                            </ul>
+                        </li>
+                    </ul>
+
+                    <!-- Botón de Login (Acceder) -->
+                    <div class="d-flex">
+                        <a href="login.html"
+                            class="btn d-inline-flex align-items-center gap-2 fw-bold text-white px-4 py-2 rounded-3 shadow-sm"
+                            style="background-color: #003087; border: none;">
+                            <i class="bi bi-box-arrow-in-right"></i> Acceder (Login)
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- SOLUCIÓN: Etiqueta <main> como punto de referencia principal, con fondo de patrón y centrado de Bootstrap -->
+    <main class="login-bg d-flex align-items-center justify-content-center vh-100">
+
+        <!-- Tarjeta con borde superior amarillo, esquinas redondeadas y sombra profunda -->
+        <div class="card border-0 border-top border-4 border-warning rounded-3 shadow-lg m-3"
+            style="max-width: 420px; width: 100%;">
+
+            <!-- Encabezado con degradado inspirado en la bandera de Colombia -->
+            <div class="card-header text-white text-center py-4 border-0"
+                style="background: linear-gradient(135deg, #FCD116 0%, #003893 55%, #CE1126 100%);">
+                <h3 class="m-0 fw-bold tracking-wide">ÁREA RESTRINGIDA</h3>
+                <span class="small text-white text-uppercase">
+                    Selección Nacional <span class="fw-bold">Colombia</span>
+                </span>
+            </div>
+
+            <!-- Cuerpo del Formulario -->
+            <div class="card-body p-4 p-sm-5">
+                <form action="dashboard.html" method="POST" class="needs-validation" novalidate>
+
+                    <!-- Input de Usuario / Correo -->
+                    <div class="mb-3">
+                        <label for="username" class="form-label fw-semibold text-secondary">Usuario o Correo</label>
+                        <input type="email" class="form-control form-control-lg" id="username" name="username"
+                            placeholder="ejemplo@fcf.com.co" required autocomplete="username">
+                        <div class="invalid-feedback">
+                            Por favor introduce un correo válido.
+                        </div>
+                    </div>
+
+                    <!-- Input de Contraseña -->
+                    <div class="mb-3">
+                        <div class="d-flex justify-content-between align-items-center mb-1">
+                            <label for="password" class="form-label fw-semibold text-secondary m-0">Contraseña</label>
+                            <a href="#" class="small text-danger text-decoration-none fw-semibold">¿La olvidaste?</a>
+                        </div>
+                        <input type="password" class="form-control form-control-lg" id="password" name="password"
+                            placeholder="••••••••" required autocomplete="current-password" minlength="6">
+                        <div class="invalid-feedback">
+                            La contraseña es obligatoria.
+                        </div>
+                    </div>
+
+                    <!-- Recordar sesión -->
+                    <div class="mb-4 form-check">
+                        <input type="checkbox" class="form-check-input" id="rememberMe" name="rememberMe">
+                        <label class="form-check-label small text-muted" for="rememberMe">Recordar mi sesión</label>
+                    </div>
+
+                    <!-- Botón de Envío -->
+                    <div class="d-grid mb-3">
+                        <button type="submit" class="btn btn-lg text-uppercase fs-6 fw-bold shadow-sm text-white"
+                            style="background-color:#003893; border-color:#003893;">
+                            Entrar al Sistema
+                        </button>
+                    </div>
+
+                    <!-- Registro o soporte -->
+                    <div class="text-center mt-4">
+                        <p class="small text-muted mb-0">
+                            ¿No tienes cuenta? <a href="registro.html"
+                                class="text-danger text-decoration-none fw-semibold">Solicitar acceso</a>
+                        </p>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+    </main>
+    <footer class="bg-dark text-white pt-5 pb-4 border-top border-secondary">
+        <div class="container-fluid px-4">
+            <div class="row align-items-center gy-4">
+
+                <!-- Columna 1: Identidad -->
+                <div class="col-md-4 text-center text-md-start">
+                    <h5 class="fw-bold mb-2">
+                        <span style="color: #FCD116;">FCF</span>
+                        <span style="color: #003087;">Tri</span><span style="color: #ff4d4d;">color</span>
+                    </h5>
+                    <p class="small text-white-50 mb-0">Pasión, historia y orgullo en cada compromiso deportivo.</p>
+                </div>
+
+                <!-- Columna 2: Redes Oficiales de la Selección -->
+                <div class="col-md-4 text-center">
+                    <h6 class="fw-bold mb-3 text-white-50 small text-uppercase" style="letter-spacing: 1px;">Sigue a la
+                        Selección</h6>
+                    <div class="d-flex justify-content-center gap-3">
+                        <!-- Facebook -->
+                        <a href="https://www.facebook.com/FCFSeleccionCol" target="_blank"
+                            class="btn btn-outline-light rounded-circle d-flex align-items-center justify-content-center"
+                            style="width: 40px; height: 40px; transition: 0.3s;">
+                            <i class="bi bi-facebook"></i>
+                        </a>
+                        <!-- X / Twitter -->
+                        <a href="https://x.com/FCFSeleccionCol" target="_blank"
+                            class="btn btn-outline-light rounded-circle d-flex align-items-center justify-content-center"
+                            style="width: 40px; height: 40px; transition: 0.3s;">
+                            <i class="bi bi-twitter-x"></i>
+                        </a>
+                        <!-- Instagram -->
+                        <a href="https://www.instagram.com/fcfseleccioncol" target="_blank"
+                            class="btn btn-outline-light rounded-circle d-flex align-items-center justify-content-center"
+                            style="width: 40px; height: 40px; transition: 0.3s;">
+                            <i class="bi bi-instagram"></i>
+                        </a>
+                        <!-- YouTube -->
+                        <a href="https://www.youtube.com/user/FCFSeleccionColombia" target="_blank"
+                            class="btn btn-outline-light rounded-circle d-flex align-items-center justify-content-center"
+                            style="width: 40px; height: 40px; transition: 0.3s;">
+                            <i class="bi bi-youtube"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Columna 3: Información Extra -->
+                <div class="col-md-4 text-center text-md-end">
+                    <p class="small text-white-50 mb-0">Proyecto Escolar con HTML5 & Bootstrap 5.</p>
+                    <p class="small text-white-50">Todos los derechos reservados &copy; 2026</p>
+                </div>
+
+            </div>
+
+            <!-- Línea divisoria interna -->
+            <hr class="my-4 border-secondary opacity-25">
+
+            <!-- Fila de Autoría -->
+            <div class="row">
+                <div class="col-12 text-center">
+                    <p class="mb-0 small text-white-50">
+                        Diseñado con orgullo por <span
+                            class="text-white fw-bold border-bottom border-warning pb-1">Kevin Alejandro Osorio
+                            Parra</span>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <!-- Script de Bootstrap y validación nativa de formularios -->
+    <script src="../assets/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Script estándar de Bootstrap para activar alertas visuales en campos vacíos
+        (function () {
+            'use strict'
+            var forms = document.querySelectorAll('.needs-validation')
+            Array.prototype.slice.call(forms).forEach(function (form) {
+                form.addEventListener('submit', function (event) {
+                    if (!form.checkValidity()) {
+                        event.preventDefault()
+                        event.stopPropagation()
+                    }
+                    form.classList.add('was-validated')
+                }, false)
+            })
+        })()
+    </script>
+</body>
+
+</html>
